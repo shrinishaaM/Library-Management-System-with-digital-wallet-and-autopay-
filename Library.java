@@ -354,8 +354,15 @@ public boolean returnBook(int memberId, String isbn, LocalDate returnDate) {
 
     double fine = member.calculateFine(book, returnDate);
 
-    if (!member.returnBook(book, returnDate))
-        return false;
+
+
+if (fine > previousBalance) {
+    System.out.println("Insufficient wallet balance. Please add money to return this book.");
+    return false;
+}
+
+if (!member.returnBook(book, returnDate))
+    return false;
 
     double paidFine = previousBalance - member.getWalletBalance();
 
